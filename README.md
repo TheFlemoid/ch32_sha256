@@ -1,6 +1,6 @@
 # CH32 SHA-256 Summer:
 
-After coming up with [my own implementation of the SHA-256 hashing function](https://github.com/TheFlemoid/sha256_summer), I wanted to see if I could make an implementation that would run on the CH32v003 microcontroller, a 10 cent, 32 bit, RISC-V MCU that I've been playing around with for a few months.  I'm specifically using the CH32V003F4P6 model, which I have several hundred copies of due to an order mix up with AliExpress last year.
+After coming up with [my own implementation of the SHA-256 hashing function](https://github.com/TheFlemoid/sha256_summer), I wanted to see if I could make an implementation that would run on the CH32V003 microcontroller, a 10 cent, 32 bit, RISC-V MCU that I've been playing around with for a few months.  I'm specifically using the CH32V003F4P6 model, which I have several hundred copies of due to an order mix up with AliExpress last year.
 
 This could probably be improved upon to expose some sort of communication protocol with the programming computer, to allow it to receive and hash arbitraty strings at runtime.  For now though, however, it just hashes a string that is stored within the program.  At the top of the sha256_summer.c file, there is a character array called `hashString`.  Modify this array to contain the data that you want hashed.  When launched, the MCU will do a small initialization sequence, analyze the `hashString` variable, and then will hash the string and output that hash over the ch32 minichlink monitor.
 
